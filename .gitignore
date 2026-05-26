@@ -1,0 +1,66 @@
+# =========================
+# macOS (Archivos del Sistema)
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon
+Icon\r
+
+# =========================
+# Windows (Por si colaboras con alguien)
+# =========================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+$RECYCLE.BIN/
+
+# =========================
+# Editores de Código y Entornos (VS Code, etc.)
+# =========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.history/
+
+# =========================
+# Dependencias y Logs (Web Development)
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+*.log
+
+# =========================
+# Variables de Entorno y Credenciales
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# =========================
+# Archivos comprimidos temporales
+# =========================
+*.zip
+*.tar.gz
+*.rar

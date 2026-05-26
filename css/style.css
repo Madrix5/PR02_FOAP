@@ -1,0 +1,187 @@
+/* =========================
+   ESTILOS GENERALES
+========================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   BARRA DE PROGRESO
+========================= */
+.progress {
+    width: 100%;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 8px;
+    margin: 30px 0;
+    overflow: hidden;
+}
+
+#bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    width: 0%;
+    transition: width 0.4s ease-in-out;
+}
+
+/* =========================
+   CONTENEDOR DE PREGUNTAS
+========================= */
+.question {
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   NUEVO: BOTONES DE RESPUESTA
+========================= */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.scale-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.option-btn,
+.scale-btn {
+    padding: 15px 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn {
+    text-align: left;
+}
+
+.scale-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.option-btn:hover,
+.scale-btn:hover {
+    border-color: #95a5a6;
+    background: #f8fafc;
+}
+
+/* Estado seleccionado */
+.selected-btn {
+    border-color: #3498db !important;
+    background: #ebf5fb !important;
+    color: #2980b9 !important;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* =========================
+   BOTONES DE NAVEGACIÓN
+========================= */
+#nav-buttons button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    background: #3498db;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+#nav-buttons button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+#prevBtn {
+    background: #95a5a6 !important;
+}
+
+#prevBtn:hover {
+    background: #7f8c8d !important;
+}
+
+#finishBtn {
+    background: #2c3e50 !important;
+}
+
+#finishBtn:hover {
+    background: #1a252f !important;
+}
+
+/* =========================
+   PANTALLA DE RESULTADOS
+========================= */
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.consistency-badge {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 20px 0;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.high-consistency {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.low-consistency {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
