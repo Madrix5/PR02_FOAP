@@ -25,8 +25,8 @@ La aplicación no es un formulario lineal, sino una **Máquina de Estados** admi
 1. **Paginación Dinámica:** Las preguntas se inyectan en el DOM de una en una. La variable `currentQuestionIndex` dicta el estado actual del test.
 2. **Persistencia de Sesión:** Utiliza la API `localStorage` del navegador. Cada clic en una respuesta se guarda en tiempo real. Si el usuario cierra la pestaña, al volver se le da la opción de retomar el test exactamente donde lo dejó.
 3. **Formatos de Pregunta:**
-   * [cite_start]**Formato A (Escala Conductual):** Botones numéricos del 1 al 5. Mide la intensidad de un comportamiento [cite: 85-87].
-   * **Formato B (Decisión Situacional):** Botones de selección única. [cite_start]Obliga al usuario a priorizar un valor sobre otro [cite: 129-130, 252-253].
+   * **Formato A (Escala Conductual):** Botones numéricos del 1 al 5. Mide la intensidad de un comportamiento.
+   * **Formato B (Decisión Situacional):** Botones de selección única. Obliga al usuario a priorizar un valor sobre otro.
 
 ---
 
@@ -39,11 +39,11 @@ El archivo `scoring.js` procesa el array final de respuestas utilizando tres pro
 Dependiendo del formato de la pregunta, los puntos se acumulan en variables específicas de cada dimensión (Libertad, Seguridad, Impacto, etc.):
 
 * En el **Formato A**, se suma directamente el valor elegido (1 a 5) a la dimensión de la pregunta.
-* [cite_start]En el **Formato B**, se otorga **+1 punto de frecuencia** a la dimensión correspondiente a la opción seleccionada [cite: 252-254].
+* En el **Formato B**, se otorga **+1 punto de frecuencia** a la dimensión correspondiente a la opción seleccionada.
 
 ### 2. Normalización de Resultados
 
-[cite_start]Para que dimensiones evaluadas con distinta cantidad de preguntas puedan compararse en el gráfico de radar, el algoritmo estandariza los puntos crudos a una escala del 0 al 100[cite: 334].
+Para que dimensiones evaluadas con distinta cantidad de preguntas puedan compararse en el gráfico de radar, el algoritmo estandariza los puntos crudos a una escala del 0 al 100.
 
 Se realiza un seguimiento paralelo de los "puntos máximos posibles" para aplicar la siguiente fórmula:
 
@@ -51,7 +51,7 @@ $$Porcentaje = \left(\frac{Puntos\_Obtenidos}{Puntos\_Maximos}\right) \times 100
 
 ### 3. Índice de Consistencia Interna (Algoritmo Antifraude)
 
-[cite_start]El sistema incluye preguntas de validación o "Preguntas Espejo" para detectar ambivalencias o respuestas aleatorias [cite: 212-214].
+El sistema incluye preguntas de validación o "Preguntas Espejo" para detectar ambivalencias o respuestas aleatorias.
 
 * **Inversión:** Cuando se evalúa una pregunta espejo vinculada a una pregunta principal, se invierte su valor matemático:
   $$Valor\_Invertido = 6 - Respuesta\_Espejo$$
