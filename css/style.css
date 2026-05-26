@@ -1,4 +1,13 @@
 /* =========================
+   RESETEO UNIVERSAL
+========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* =========================
    ESTILOS GENERALES
 ========================= */
 body {
@@ -85,7 +94,6 @@ body {
     font-size: 1em;
     cursor: pointer;
     transition: all 0.2s ease;
-    /* Evita que el usuario seleccione el texto al tocar rápido en móviles */
     user-select: none;
     -webkit-tap-highlight-color: transparent;
 }
@@ -136,7 +144,6 @@ body {
     color: white;
     transition: all 0.3s ease;
     flex: 1;
-    /* Permite que los botones ocupen el ancho disponible de forma equitativa */
     max-width: 200px;
 }
 
@@ -198,7 +205,6 @@ body {
    MEDIA QUERIES (RESPONSIVE)
 ========================= */
 
-/* Tablets y pantallas medianas */
 @media (max-width: 768px) {
     .result-grid {
         grid-template-columns: 1fr;
@@ -209,7 +215,6 @@ body {
     }
 }
 
-/* Teléfonos móviles */
 @media (max-width: 480px) {
     body {
         padding: 10px;
@@ -220,12 +225,10 @@ body {
         margin: 10px auto;
     }
 
-    /* Ajuste del texto de la pregunta para que no sea excesivamente grande */
     .question p {
         font-size: 1.05em !important;
     }
 
-    /* Ajuste de los botones numéricos para que no se salgan de la pantalla */
     .scale-container {
         gap: 5px;
     }
@@ -235,7 +238,6 @@ body {
         font-size: 1em;
     }
 
-    /* Ajuste de los textos explicativos del rango numérico */
     .question>div:nth-child(3) {
         flex-direction: column;
         align-items: center;
@@ -244,7 +246,6 @@ body {
         text-align: center;
     }
 
-    /* Asegurar que los botones de navegación no queden enanos */
     #nav-buttons button {
         padding: 12px 15px;
         font-size: 15px;

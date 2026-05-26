@@ -9,7 +9,7 @@ function calculateScore() {
         Logro: 0, Reconocimiento: 0, Creatividad: 0, Poder: 0, Conexión: 0
     };
 
-    const maxScores = { ...rawScores }; // Copia para saber el 100% de cada barra
+    const maxScores = { ...rawScores };
 
     let consistencyPenalty = 0;
     let mirrorCount = 0;
@@ -23,7 +23,7 @@ function calculateScore() {
         if (q.type === 'scale') {
             if (rawScores[q.dimension] !== undefined) {
                 rawScores[q.dimension] += item.answer;
-                maxScores[q.dimension] += 5; // El máximo que se puede sacar aquí es 5
+                maxScores[q.dimension] += 5;
             }
 
             // Validar Preguntas Espejo (Consistencia)
@@ -31,9 +31,7 @@ function calculateScore() {
                 const principalItem = answers.find(a => a.id === q.refId);
                 if (principalItem) {
                     mirrorCount++;
-                    // Inversión matemática: 1->5, 2->4, 3->3, 4->2, 5->1
                     const invertedMirror = 6 - item.answer;
-                    // Se suma la penalización si hay diferencia (0 es perfecto)
                     consistencyPenalty += Math.abs(principalItem.answer - invertedMirror);
                 }
             }
@@ -47,10 +45,11 @@ function calculateScore() {
                 rawScores[selectedOption.dimension] += 1;
             }
 
-            // Sumamos 1 al máximo posible de todas las dimensiones que aparecían como opción
-            q.options.forEach(opt => {
-                if (maxScores[opt.dimension] !== undefined) {
-                    maxScores[opt.dimension] += 1;
+            // Añadimos +1 al máximo posible por cada dimensión ÚNICA en las opciones
+            const dimensionesUnicas = new Set(q.options.map(opt => opt.dimension));
+            dimensionesUnicas.forEach(dim => {
+                if (maxScores[dim] !== undefined) {
+                    maxScores[dim] += 1;
                 }
             });
         }
@@ -67,11 +66,9 @@ function calculateScore() {
     }
 
     // 4. Calcular Índice de Consistencia Global (0-100%)
-    // La máxima penalización posible por pregunta es 4 (ej. marcar 5 en principal y 5 en espejo invertido)
     const maxPenalty = mirrorCount * 4;
     const consistencyIndex = maxPenalty === 0 ? 100 : Math.round(((maxPenalty - consistencyPenalty) / maxPenalty) * 100);
 
-    // Devolvemos un objeto con toda la información procesada
     return {
         perfil: normalizedScores,
         consistencia: consistencyIndex

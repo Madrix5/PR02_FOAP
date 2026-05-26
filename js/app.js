@@ -9,13 +9,29 @@ function init() {
     const savedAnswers = localStorage.getItem('nexus_answers');
     const savedIndex = localStorage.getItem('nexus_index');
 
-    // Comprobar si existe un cuestionario a medias
-    if (savedIndex !== null && savedIndex !== "0" && savedAnswers !== null) {
+    let hasValidProgress = false;
+    let parsedAnswers = [];
+
+    // Intentar leer las respuestas de forma segura
+    if (savedAnswers !== null) {
+        try {
+            parsedAnswers = JSON.parse(savedAnswers);
+            if (parsedAnswers.length > 0) {
+                hasValidProgress = true;
+            }
+        } catch (e) {
+            // Si el archivo del navegador estaba corrupto, lo ignoramos
+            hasValidProgress = false;
+        }
+    }
+
+    // Comprobar si existe un cuestionario a medias válido
+    if (hasValidProgress) {
         const wantsToResume = confirm("Tienes un cuestionario a medias. ¿Deseas retomarlo por donde lo dejaste?\n\n(Si seleccionas 'Cancelar', empezarás de cero).");
 
         if (wantsToResume) {
-            answers = JSON.parse(savedAnswers);
-            currentQuestionIndex = parseInt(savedIndex, 10);
+            answers = parsedAnswers;
+            currentQuestionIndex = parseInt(savedIndex, 10) || 0;
         } else {
             localStorage.removeItem('nexus_answers');
             localStorage.removeItem('nexus_index');
@@ -48,12 +64,10 @@ function renderQuestion() {
     let html = `<h3>Pregunta ${currentQuestionIndex + 1} de ${questions.length}</h3>`;
     html += `<p style="font-size: 1.2em; font-weight: bold;">${q.text}</p>`;
 
-    // Determinar si ya existe una respuesta previa guardada en el estado local
     const existingAnswer = answers.find(a => a.id === q.id);
     const savedValue = existingAnswer !== undefined ? existingAnswer.answer : null;
 
     if (q.type === 'options') {
-        // Generar botones de bloque para opciones
         html += `<div class="options-container">`;
         q.options.forEach((opt, i) => {
             const isSelected = savedValue === i ? 'selected-btn' : '';
@@ -62,7 +76,6 @@ function renderQuestion() {
         html += `</div>`;
 
     } else if (q.type === 'scale') {
-        // Generar botones numéricos para la escala del 1 al 5
         html += `
       <div style="display: flex; justify-content: space-between; font-size: 0.9em; color: #555; margin-top: 15px;">
         <span>1 (Nada parecido a mí)</span>
@@ -80,17 +93,13 @@ function renderQuestion() {
     div.innerHTML = html;
     container.appendChild(div);
 
-    // Añadir eventos a los nuevos botones generados
     const answerButtons = div.querySelectorAll('button[data-val]');
     answerButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
-            // Remover la clase seleccionada de todos los botones de esta pregunta
             answerButtons.forEach(b => b.classList.remove('selected-btn'));
-            // Añadir la clase al botón clicado
             const clickedBtn = e.target;
             clickedBtn.classList.add('selected-btn');
 
-            // Guardar la respuesta
             const value = clickedBtn.getAttribute('data-val');
             saveCurrentAnswer(q.id, value);
         });
@@ -139,7 +148,6 @@ function updateProgress() {
    5. EVENTOS DE NAVEGACIÓN Y CONTROL FINAL
 ========================= */
 
-// Función auxiliar para comprobar si la pregunta actual ha sido respondida
 function checkCurrentQuestionAnswered() {
     const q = questions[currentQuestionIndex];
     const existingAnswer = answers.find(a => a.id === q.id);
@@ -177,14 +185,11 @@ document.getElementById('finishBtn').addEventListener('click', () => {
 
     document.getElementById('bar').style.width = '100%';
 
-    // Procesamiento del resultado final
     const resultados = calculateScore();
 
-    // 1. Limpiar el progreso temporal de preguntas
     localStorage.removeItem('nexus_answers');
     localStorage.removeItem('nexus_index');
 
-    // 2. Guardar ÚNICAMENTE el resultado final
     localStorage.setItem('nexus_final_result', JSON.stringify(resultados));
 
     renderFinalResults(resultados);
@@ -235,7 +240,6 @@ function renderFinalResults(resultados) {
 
     resultDiv.innerHTML = html;
 
-    // Renderizado dinámico mediante la API de Chart.js
     const ctx = document.getElementById('radarChart').getContext('2d');
     const labels = Object.keys(resultados.perfil);
     const data = Object.values(resultados.perfil);
@@ -273,5 +277,4 @@ function renderFinalResults(resultados) {
     });
 }
 
-// Inicializar la ejecución del script al cargar
 init();
