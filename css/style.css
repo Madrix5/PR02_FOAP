@@ -59,7 +59,7 @@ body {
 }
 
 /* =========================
-   NUEVO: BOTONES DE RESPUESTA
+   BOTONES DE RESPUESTA
 ========================= */
 .options-container {
     display: flex;
@@ -85,6 +85,9 @@ body {
     font-size: 1em;
     cursor: pointer;
     transition: all 0.2s ease;
+    /* Evita que el usuario seleccione el texto al tocar rápido en móviles */
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .option-btn {
@@ -115,6 +118,13 @@ body {
 /* =========================
    BOTONES DE NAVEGACIÓN
 ========================= */
+#nav-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
 #nav-buttons button {
     padding: 12px 28px;
     border: none;
@@ -125,6 +135,9 @@ body {
     background: #3498db;
     color: white;
     transition: all 0.3s ease;
+    flex: 1;
+    /* Permite que los botones ocupen el ancho disponible de forma equitativa */
+    max-width: 200px;
 }
 
 #nav-buttons button:hover {
@@ -142,6 +155,7 @@ body {
 
 #finishBtn {
     background: #2c3e50 !important;
+    max-width: 100%;
 }
 
 #finishBtn:hover {
@@ -157,12 +171,6 @@ body {
     gap: 30px;
     align-items: center;
     margin-top: 20px;
-}
-
-@media (max-width: 768px) {
-    .result-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 .consistency-badge {
@@ -184,4 +192,61 @@ body {
     background: #f8d7da;
     color: #721c24;
     border: 1px solid #f5c6cb;
+}
+
+/* =========================
+   MEDIA QUERIES (RESPONSIVE)
+========================= */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 30px;
+    }
+}
+
+/* Teléfonos móviles */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+        margin: 10px auto;
+    }
+
+    /* Ajuste del texto de la pregunta para que no sea excesivamente grande */
+    .question p {
+        font-size: 1.05em !important;
+    }
+
+    /* Ajuste de los botones numéricos para que no se salgan de la pantalla */
+    .scale-container {
+        gap: 5px;
+    }
+
+    .scale-btn {
+        padding: 12px 0;
+        font-size: 1em;
+    }
+
+    /* Ajuste de los textos explicativos del rango numérico */
+    .question>div:nth-child(3) {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.85em !important;
+        text-align: center;
+    }
+
+    /* Asegurar que los botones de navegación no queden enanos */
+    #nav-buttons button {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
 }
